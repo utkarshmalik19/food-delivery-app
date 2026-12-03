@@ -8,6 +8,7 @@ import com.utkarsh.food_delivery_app.repository.UserRepository;
 import com.utkarsh.food_delivery_app.service.RestaurantService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 import java.util.List;
@@ -27,21 +28,30 @@ public class RestaurantServiceImpl implements RestaurantService {
 
     @Override
     public Restaurant getRestaurantById(Long id) {
-        return null;
+        return restaurantRepository.findById(id).orElseThrow();
     }
 
     @Override
     public List<Restaurant> getAllRestaurants() {
-        return List.of();
+        return restaurantRepository.findAll();
     }
 
     @Override
+    @Transactional
     public Restaurant updateRestaurant(Long id, Restaurant updatedRestaurant) {
-        return null;
+        Restaurant existing = restaurantRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Restaurant",id));
+        existing.setName(updatedRestaurant.getName());
+        existing.setRating(updatedRestaurant.getRating());
+        existing.setAddress(updatedRestaurant.getAddress());
+        existing.setCuisineType(updatedRestaurant.getCuisineType());
+        existing.setDescription(updatedRestaurant.getDescription());
+        existing.setMenuItems(updatedRestaurant.getMenuItems());
+
+        return restaurantRepository.save(updatedRestaurant);
     }
 
     @Override
-    public void deleteRestaurant() {
-
+    public void deleteRestaurant(Long id) {
+        restaurantRepository.deleteById(id);
     }
 }
