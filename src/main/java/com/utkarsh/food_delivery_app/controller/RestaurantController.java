@@ -33,4 +33,9 @@ public class RestaurantController {
     public ResponseEntity<Restaurant> updateRestaurant(@PathVariable Long id,@RequestBody Restaurant updatedRestaurant){
         return ResponseEntity.ok(restaurantService.updateRestaurant(id,updatedRestaurant));
     }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRestaurant(@PathVariable Long id){
+        restaurantService.deleteRestaurant(id);
+        return ResponseEntity.ok().build();
+    }
 }

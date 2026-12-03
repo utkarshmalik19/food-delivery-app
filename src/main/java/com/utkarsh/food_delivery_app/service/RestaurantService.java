@@ -9,5 +9,5 @@ public interface RestaurantService {
     Restaurant getRestaurantById(Long id);
     List<Restaurant> getAllRestaurants();
     Restaurant updateRestaurant(Long id, Restaurant updatedRestaurant);
-    void deleteRestaurant(Restaurant restaurant);
+    void deleteRestaurant(Long id);
 }

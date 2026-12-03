@@ -51,7 +51,7 @@ public class RestaurantServiceImpl implements RestaurantService {
     }
 
     @Override
-    public void deleteRestaurant(Restaurant restaurant) {
-        restaurantRepository.delete(restaurant);
+    public void deleteRestaurant(Long id) {
+        restaurantRepository.deleteById(id);
     }
 }
