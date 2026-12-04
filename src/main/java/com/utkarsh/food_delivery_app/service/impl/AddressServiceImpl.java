@@ -1,6 +1,7 @@
 package com.utkarsh.food_delivery_app.service.impl;
 
 import com.utkarsh.food_delivery_app.entity.Address;
+import com.utkarsh.food_delivery_app.entity.enums.AddressType;
 import com.utkarsh.food_delivery_app.exception.ResourceAlreadyExistsException;
 import com.utkarsh.food_delivery_app.repository.AddressRepository;
 import com.utkarsh.food_delivery_app.service.AddressService;
@@ -24,22 +25,28 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Address getAddress(Long userId, Long addressId) {
-        return null;
+    public Address getAddress(Long addressId) {
+        return addressRepository.findById(addressId).orElseThrow();
     }
 
     @Override
     public List<Address> getAddressesByUser(Long userId) {
-        return List.of();
+        return addressRepository.findByUserId(userId);
     }
 
     @Override
     public Address updateAddress(Long userId, Long addressId, Address updatedAddress) {
-        return null;
+        Address currentAddress = addressRepository.findByUserAndAddressId(userId,addressId);
+        currentAddress.setAddressLine(updatedAddress.getAddressLine());
+        currentAddress.setAddressType(updatedAddress.getAddressType());
+        currentAddress.setCity(updatedAddress.getCity());
+        currentAddress.setState(updatedAddress.getState());
+        currentAddress.setPincode(updatedAddress.getPincode());
+        return addressRepository.save(updatedAddress);
     }
 
     @Override
     public void deleteAddress(Long userId, Long addressId) {
-
+        addressRepository.deleteById(addressId);
     }
 }
