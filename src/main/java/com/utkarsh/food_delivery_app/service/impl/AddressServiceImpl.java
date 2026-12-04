@@ -1,0 +1,45 @@
+package com.utkarsh.food_delivery_app.service.impl;
+
+import com.utkarsh.food_delivery_app.entity.Address;
+import com.utkarsh.food_delivery_app.exception.ResourceAlreadyExistsException;
+import com.utkarsh.food_delivery_app.repository.AddressRepository;
+import com.utkarsh.food_delivery_app.service.AddressService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class AddressServiceImpl implements AddressService {
+    AddressRepository addressRepository;
+    @Override
+    public Address addAddress(Long userId, Address address) {
+        Address userAddress = addressRepository.findByUserAndAddressId(userId,address.getId());
+        if(userAddress==null){
+            throw new ResourceAlreadyExistsException("Address",address.getId());
+        }
+        return addressRepository.save(address);
+    }
+
+    @Override
+    public Address getAddress(Long userId, Long addressId) {
+        return null;
+    }
+
+    @Override
+    public List<Address> getAddressesByUser(Long userId) {
+        return List.of();
+    }
+
+    @Override
+    public Address updateAddress(Long userId, Long addressId, Address updatedAddress) {
+        return null;
+    }
+
+    @Override
+    public void deleteAddress(Long userId, Long addressId) {
+
+    }
+}
