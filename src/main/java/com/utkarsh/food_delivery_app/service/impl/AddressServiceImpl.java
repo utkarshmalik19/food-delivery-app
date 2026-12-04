@@ -17,7 +17,7 @@ public class AddressServiceImpl implements AddressService {
     AddressRepository addressRepository;
     @Override
     public Address addAddress(Long userId, Address address) {
-        Address userAddress = addressRepository.findByUserAndAddressId(userId,address.getId());
+        Address userAddress = addressRepository.findByIdAndUserId(userId,address.getId());
         if(userAddress==null){
             throw new ResourceAlreadyExistsException("Address",address.getId());
         }
@@ -35,8 +35,8 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public Address updateAddress(Long userId, Long addressId, Address updatedAddress) {
-        Address currentAddress = addressRepository.findByUserAndAddressId(userId,addressId);
+    public Address updateAddress(Long addressId, Address updatedAddress) {
+        Address currentAddress = addressRepository.findById(addressId).orElseThrow();
         currentAddress.setAddressLine(updatedAddress.getAddressLine());
         currentAddress.setAddressType(updatedAddress.getAddressType());
         currentAddress.setCity(updatedAddress.getCity());
@@ -46,7 +46,7 @@ public class AddressServiceImpl implements AddressService {
     }
 
     @Override
-    public void deleteAddress(Long userId, Long addressId) {
+    public void deleteAddress(Long addressId) {
         addressRepository.deleteById(addressId);
     }
 }
