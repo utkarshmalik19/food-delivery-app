@@ -22,21 +22,29 @@ public class MenuItemServiceImpl implements MenuItemService {
 
     @Override
     public MenuItem getMenuItemById(Long id) {
-        return null;
+        return menuItemRepository.findById(id).orElseThrow();
     }
 
     @Override
     public List<MenuItem> getMenu(Long restaurantId, Boolean isAvailable) {
-        return List.of();
+        return menuItemRepository.findByRestaurantId(restaurantId);
     }
 
     @Override
     public List<MenuItem> getMenuItemByCategory(Long restaurantId, String category) {
-        return List.of();
+        List<MenuItem> menuItems = menuItemRepository.findByRestaurantId(restaurantId);
+        return menuItems.stream().filter(menuItem -> menuItem.getCategory().equals(category)).toList();
     }
 
     @Override
     public MenuItem updateMenuItem(Long id, MenuItem updatedMenuItem) {
-        return null;
+        MenuItem currentMenuItem = menuItemRepository.findById(id).orElseThrow();
+        currentMenuItem.setRestaurant(updatedMenuItem.getRestaurant());
+        currentMenuItem.setCategory(updatedMenuItem.getCategory());
+        currentMenuItem.setName(updatedMenuItem.getName());
+        currentMenuItem.setPrice(updatedMenuItem.getPrice());
+        currentMenuItem.setDescription(updatedMenuItem.getDescription());
+        currentMenuItem.setIsAvailable(updatedMenuItem.getIsAvailable());
+        return currentMenuItem;
     }
 }
