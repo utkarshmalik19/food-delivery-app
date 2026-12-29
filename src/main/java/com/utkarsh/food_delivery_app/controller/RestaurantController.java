@@ -1,6 +1,5 @@
 package com.utkarsh.food_delivery_app.controller;
 
-import com.utkarsh.food_delivery_app.dto.request.LoginRequest;
 import com.utkarsh.food_delivery_app.entity.Restaurant;
 import com.utkarsh.food_delivery_app.entity.User;
 import com.utkarsh.food_delivery_app.service.RestaurantService;
