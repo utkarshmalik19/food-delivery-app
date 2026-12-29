@@ -15,6 +15,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class AddressServiceImpl implements AddressService {
     AddressRepository addressRepository;
+
+    //Adding User Address
     @Override
     public Address addAddress(Long userId, Address address) {
         Address userAddress = addressRepository.findByIdAndUserId(userId,address.getId());
@@ -24,16 +26,19 @@ public class AddressServiceImpl implements AddressService {
         return addressRepository.save(address);
     }
 
+    //Fetching User Address by Address ID
     @Override
     public Address getAddress(Long addressId) {
         return addressRepository.findById(addressId).orElseThrow();
     }
 
+    //Fetching Address by User
     @Override
     public List<Address> getAddressesByUser(Long userId) {
         return addressRepository.findByUserId(userId);
     }
 
+    //Updating User Address
     @Override
     public Address updateAddress(Long addressId, Address updatedAddress) {
         Address currentAddress = addressRepository.findById(addressId).orElseThrow();
@@ -45,6 +50,7 @@ public class AddressServiceImpl implements AddressService {
         return addressRepository.save(updatedAddress);
     }
 
+    //Deleting User Address
     @Override
     public void deleteAddress(Long addressId) {
         addressRepository.deleteById(addressId);
