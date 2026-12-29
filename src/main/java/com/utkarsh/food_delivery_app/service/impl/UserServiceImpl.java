@@ -17,11 +17,14 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    //Register User
     @Override
     public User registerUser(RegisterUserRequest user) {
         return userRepository.save(userMapper.toEntity(user));
     }
 
+    //Login User
     @Override
     public Optional<User> loginUser(LoginRequest request) {
         Optional<User> loggedInUser = userRepository.findByEmail(request.email());
@@ -34,16 +37,19 @@ public class UserServiceImpl implements UserService {
         return loggedInUser;
     }
 
+    //Get User By Id
     @Override
     public User getUserById(Long id) {
         return userRepository.getReferenceById(id);
     }
 
+    //Get All Users
     @Override
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
+    //Delete User
     @Override
     public void deleteUser() {
 
