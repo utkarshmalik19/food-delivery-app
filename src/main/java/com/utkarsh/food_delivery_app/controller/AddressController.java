@@ -1,7 +1,6 @@
 package com.utkarsh.food_delivery_app.controller;
 
 import com.utkarsh.food_delivery_app.entity.Address;
-import com.utkarsh.food_delivery_app.entity.Restaurant;
 import com.utkarsh.food_delivery_app.service.AddressService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
