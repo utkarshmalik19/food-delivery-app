@@ -6,9 +6,7 @@ import com.utkarsh.food_delivery_app.repository.AddressRepository;
 import com.utkarsh.food_delivery_app.service.AddressService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
