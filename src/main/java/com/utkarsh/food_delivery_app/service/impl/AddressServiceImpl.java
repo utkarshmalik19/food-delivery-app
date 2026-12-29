@@ -1,7 +1,6 @@
 package com.utkarsh.food_delivery_app.service.impl;
 
 import com.utkarsh.food_delivery_app.entity.Address;
-import com.utkarsh.food_delivery_app.entity.enums.AddressType;
 import com.utkarsh.food_delivery_app.exception.ResourceAlreadyExistsException;
 import com.utkarsh.food_delivery_app.repository.AddressRepository;
 import com.utkarsh.food_delivery_app.service.AddressService;
