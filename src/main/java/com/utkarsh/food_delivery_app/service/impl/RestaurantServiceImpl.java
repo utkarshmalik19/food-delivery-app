@@ -18,6 +18,8 @@ import java.util.List;
 public class RestaurantServiceImpl implements RestaurantService {
     private RestaurantRepository restaurantRepository;
     private UserRepository userRepository;
+
+    //Add Restaurant
     @Override
     public Restaurant addRestaurant(Long ownerId, Restaurant restaurant) {
         User owner = userRepository.findById(ownerId).orElseThrow(() -> new ResourceNotFoundException("User",ownerId));
@@ -26,16 +28,19 @@ public class RestaurantServiceImpl implements RestaurantService {
         return restaurantRepository.save(restaurant);
     }
 
+    //Get Restaurant By Id
     @Override
     public Restaurant getRestaurantById(Long id) {
         return restaurantRepository.findById(id).orElseThrow();
     }
 
+    //Get All Restaurants
     @Override
     public List<Restaurant> getAllRestaurants() {
         return restaurantRepository.findAll();
     }
 
+    //Update Restaurant
     @Override
     @Transactional
     public Restaurant updateRestaurant(Long id, Restaurant updatedRestaurant) {
@@ -50,6 +55,7 @@ public class RestaurantServiceImpl implements RestaurantService {
         return restaurantRepository.save(updatedRestaurant);
     }
 
+    //Delete Restaurant
     @Override
     public void deleteRestaurant(Long id) {
         restaurantRepository.deleteById(id);
